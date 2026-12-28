@@ -1,0 +1,2 @@
+# Computed jumps with no table, looked at by hand
+2542C  # to 632 or 68E, in entries.txt

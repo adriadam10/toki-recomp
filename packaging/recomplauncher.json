@@ -1,0 +1,418 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Toki Recompiled",
+  "repo": "adriadam10/toki-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of Toki (toki.zip)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "AppRun",
+      "toki-recomp.exe"
+    ],
+    "args": [
+      "--data",
+      "{data}"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "AppRun",
+      "toki-recomp.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--data",
+      "{data}"
+    ],
+    "label": "Build the game from your copy",
+    "done": [
+      "{data}/ready",
+      "{data}/game/toki.zip"
+    ],
+    "keeps_copy": true
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/user/settings.ini"
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/user"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{data}/mods"
+      }
+    ]
+  },
+  "settings": [
+    {
+      "id": "language",
+      "label": "Language",
+      "choices": [
+        {
+          "label": "System's",
+          "set": {
+            "language": ""
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "language": "en"
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "language": "es"
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "language": "fr"
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "language": "de"
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "language": "it"
+          }
+        }
+      ],
+      "defaults": {
+        "language": ""
+      }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Full screen",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "fullscreen": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "fullscreen": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "0"
+      }
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth picture",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "smooth": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "smooth": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "smooth": "0"
+      }
+    },
+    {
+      "id": "wide",
+      "label": "Wide picture (16:9)",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "wide": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "wide": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "wide": "0"
+      }
+    },
+    {
+      "id": "fluid",
+      "label": "More pictures a second",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "fluid": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "fluid": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "fluid": "0"
+      }
+    },
+    {
+      "id": "scan_lines",
+      "label": "Lines of a tube",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "scan_lines": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "scan_lines": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "scan_lines": "0"
+      }
+    },
+    {
+      "id": "keep_records",
+      "label": "Keep the records",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "keep_records": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "keep_records": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "keep_records": "1"
+      }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "slider": {
+        "key": "volume",
+        "min": 0,
+        "max": 100,
+        "step": 10
+      },
+      "defaults": {
+        "volume": "100"
+      }
+    },
+    {
+      "id": "lives",
+      "label": "Lives",
+      "choices": [
+        {
+          "label": "2",
+          "set": {
+            "lives": "0200"
+          }
+        },
+        {
+          "label": "3",
+          "set": {
+            "lives": "0300"
+          }
+        },
+        {
+          "label": "5",
+          "set": {
+            "lives": "0100"
+          }
+        },
+        {
+          "label": "Infinite",
+          "set": {
+            "lives": "0000"
+          }
+        }
+      ],
+      "defaults": {
+        "lives": "0300"
+      }
+    },
+    {
+      "id": "difficulty",
+      "label": "Difficulty",
+      "choices": [
+        {
+          "label": "Easy",
+          "set": {
+            "difficulty": "2000"
+          }
+        },
+        {
+          "label": "Normal",
+          "set": {
+            "difficulty": "3000"
+          }
+        },
+        {
+          "label": "Hard",
+          "set": {
+            "difficulty": "1000"
+          }
+        },
+        {
+          "label": "Hardest",
+          "set": {
+            "difficulty": "0000"
+          }
+        }
+      ],
+      "defaults": {
+        "difficulty": "3000"
+      }
+    },
+    {
+      "id": "bonus_life",
+      "label": "Extra life",
+      "choices": [
+        {
+          "label": "70,000",
+          "set": {
+            "bonus_life": "0C00"
+          }
+        },
+        {
+          "label": "50,000, 150,000",
+          "set": {
+            "bonus_life": "0800"
+          }
+        },
+        {
+          "label": "100,000, 200,000",
+          "set": {
+            "bonus_life": "0400"
+          }
+        },
+        {
+          "label": "70,000, 140,000, 210,000",
+          "set": {
+            "bonus_life": "0000"
+          }
+        }
+      ],
+      "defaults": {
+        "bonus_life": "0C00"
+      }
+    },
+    {
+      "id": "continue",
+      "label": "Continues",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "continue": "4000"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "continue": "0000"
+          }
+        }
+      ],
+      "defaults": {
+        "continue": "4000"
+      }
+    },
+    {
+      "id": "demo_sounds",
+      "label": "Sound in the demo",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "demo_sounds": "8000"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "demo_sounds": "0000"
+          }
+        }
+      ],
+      "defaults": {
+        "demo_sounds": "8000"
+      }
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10.0.17763"
+    },
+    "linux": {
+      "glibc": "2.35"
+    },
+    "minimum": {
+      "os": "Windows 10 (version 1809) or 11, 64-bit, or 64-bit Linux from 2022 or newer",
+      "storage": "1 GB"
+    }
+  }
+}

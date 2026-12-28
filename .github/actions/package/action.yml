@@ -1,0 +1,37 @@
+name: Build a package
+description: >
+  Runs arcade/setup/build.sh for one system. SDL is kept as soon as it is built, so a run that fails later does not build it again, and
+  ccache keeps the program's objects.
+inputs:
+  system:
+    description: linux or windows
+    required: true
+  version:
+    description: like 1.0.0
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v6
+      id: deps
+      with:
+        path: build-release/${{ inputs.system }}/deps
+        key: deps-${{ inputs.system }}-${{ hashFiles('arcade/setup/build.sh', 'arcade/setup/windows.cmake') }}
+    - uses: actions/cache@v6
+      with:
+        path: build-release/downloads
+        key: downloads-${{ inputs.system }}-${{ hashFiles('arcade/setup/build.sh', 'arcade/setup/package.py') }}
+    - uses: actions/cache@v6
+      with:
+        path: build-release/ccache
+        key: ccache-${{ inputs.system }}-${{ github.sha }}
+        restore-keys: ccache-${{ inputs.system }}-
+    - run: arcade/setup/build.sh "${{ inputs.version }}" "${{ inputs.system }}" deps
+      shell: bash
+    - uses: actions/cache/save@v6
+      if: steps.deps.outputs.cache-hit != 'true'
+      with:
+        path: build-release/${{ inputs.system }}/deps
+        key: ${{ steps.deps.outputs.cache-primary-key }}
+    - run: arcade/setup/build.sh "${{ inputs.version }}" "${{ inputs.system }}"
+      shell: bash

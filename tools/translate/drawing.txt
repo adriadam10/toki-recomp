@@ -1,0 +1,705 @@
+# The game's drawing orders: which of its instructions touch the picture, in which part of it, reading or writing.
+# The translator (arcade/cpu/m68000/recomp.py --drawing) turns them into calls to runtime/picture/orders.cpp; arcade/cpu/m68000/drawing.py finds them.
+# order: which background is behind. nowhere: registers of the board the native picture has no use for.
+# '?': found by reading the code, not yet seen running. '-': drawing.py takes it for one, and it is not.
+= sprites Piece 6D800 6E000
+= colours Colour 6E000 6E800
+= back Back 6E800 6F000
+= front Front 6F000 6F800
+= text Text 6F800 70000
+= order Order
+00548 nowhere W
+00560 nowhere W
+00574 order W
+0057E nowhere W
+00588 nowhere W
+007E8 text W
+00844 text W
+00A18 front W
+00A56 colours W
+00A68 sprites W
+00DA0 text W
+00DA8 text W
+00DB0 text W
+00DC4 text W
+00DCA text W
+00DD2 text W
+00DDA text W
+00DF6 text W
+00E08 text W
+00E10 text W
+00E24 text W
+00E2E text W
+00E36 text W
+00E3E text W
+00E46 text W
+00E68 text W
+00E70 text W
+00E80 text W
+00EA2 text W
+00EB0 text W
+00F14 text W
+00F2C text W
+00F38 text W
+00F3E text W ?
+00F40 text W ?
+00F42 text W ?
+00F58 text W ?
+01418 text W
+044EE - looks like it
+044FE - looks like it
+04524 - looks like it
+0452C - looks like it
+0458E - looks like it
+04596 - looks like it
+045F8 - looks like it
+04600 - looks like it
+04698 - looks like it
+046AE - looks like it
+046B4 - looks like it
+046BC - looks like it
+046F4 - looks like it
+04704 - looks like it
+0470E - looks like it
+04736 - looks like it
+0473A - looks like it
+0473E - looks like it
+0475C - looks like it
+04766 - looks like it
+0476A - looks like it
+04772 - looks like it
+047CA - looks like it
+047FC - looks like it
+0480C - looks like it
+04814 - looks like it
+0489E - looks like it
+048A4 - looks like it
+048AA - looks like it
+048B0 - looks like it
+048B6 - looks like it
+048BA - looks like it
+048CC - looks like it
+048D8 - looks like it
+04F2E - looks like it
+04F3C - looks like it
+04F44 - looks like it
+04F4C text W ?
+04F4E text W ?
+04F52 text W ?
+04F56 text W ?
+04F5A text W ?
+04F5E text W ?
+04F62 text W ?
+04F66 text W ?
+04F6A text W ?
+04F6E text W ?
+04F72 text W ?
+04F76 text W ?
+04F7A text W ?
+04F86 - looks like it
+04F8E text W
+04F90 text W
+04F94 text W
+04F98 text W
+04F9C text W
+04FA0 text W
+04FA4 text W
+04FA8 text W
+04FAC - looks like it
+04FB6 - looks like it
+04FC2 text W ?
+04FC4 text W ?
+04FC8 text W ?
+04FCC text W ?
+04FD0 - looks like it
+04FE0 text W ?
+04FE4 text W ?
+04FEA text W ?
+04FF0 text W ?
+04FF6 text W ?
+04FFC text W ?
+05002 text W ?
+05008 text W ?
+0500E text W ?
+05014 text W ?
+0501E - looks like it
+0502C text W ?
+0503E text W ?
+06456 nowhere W
+0645C nowhere W
+06462 nowhere W
+06468 nowhere W
+06482 nowhere W
+06488 nowhere W
+0648E nowhere W
+06494 nowhere W
+0649A nowhere W
+064A0 nowhere W
+064A6 nowhere W
+064AC nowhere W
+064FE nowhere W
+06504 nowhere W
+06512 nowhere W
+06518 nowhere W
+06526 nowhere W
+0652C nowhere W
+0653A nowhere W
+06540 nowhere W
+067FE back W
+0684E back W
+068AA back W
+06902 back W
+069D6 front W
+06A26 front W
+06A82 front W
+06ADA front W
+06BF6 back W
+06CA8 front W
+09EE0 text W ?
+09F0E text W ?
+09F1C text W ?
+09F26 text W ?
+09F58 text W ?
+09F66 text W ?
+0F2B8 text W
+0F2C0 text W
+0F308 text W
+0F312 text W
+0F32A text W
+0F334 text W
+11F1C colours W ?
+12690 sprites R ?
+12692 sprites R ?
+12696 sprites R ?
+12698 sprites R ?
+1468A text W ?
+146BC text W ?
+146CA text W ?
+14802 text W ?
+14830 text W ?
+1483E text W ?
+170A8 text W ?
+170D4 text W ?
+170E2 text W ?
+18060 colours W
+18062 colours W
+18064 colours W
+18066 colours W
+18068 colours W
+1806A colours W
+1806C colours W
+1806E colours W
+18070 colours W
+18072 colours W
+18074 colours W
+18076 colours W
+18078 colours W
+1807A colours W
+1807C colours W
+1807E colours W
+1845E sprites W
+184D4 sprites W
+184D6 sprites W
+184D8 sprites W
+184DA sprites W
+1891A sprites W
+18922 sprites W
+18938 sprites W
+1894A sprites W
+18CCE sprites W ?
+18CD2 sprites W ?
+18CD4 sprites W ?
+18CD6 sprites W ?
+18D16 sprites W
+18D22 sprites W
+18D34 sprites W
+18D48 sprites W
+18F10 sprites W
+18F14 sprites W
+18F16 sprites W
+18F18 sprites W
+18FFC sprites W
+19000 sprites W
+19004 sprites W
+19006 sprites W
+19160 sprites W
+19162 sprites W
+19164 sprites W
+19166 sprites W
+19206 sprites W ?
+1920A sprites W ?
+1920C sprites W ?
+1920E sprites W ?
+1925A sprites W
+1925E sprites W
+19260 sprites W
+19262 sprites W
+19E3C text W
+19E3E text W
+19E40 text W
+19E42 text W
+19E44 text W
+19E62 text W
+19E64 text W
+19E66 text W
+19E68 text W
+19E6A text W
+19E88 text W ?
+19E8A text W ?
+19E8C text W ?
+19E8E text W ?
+19E90 text W ?
+19F22 text W ?
+19F24 text W ?
+19F26 text W ?
+19F28 text W ?
+19F2A text W ?
+1A134 text W
+1A13E text W
+1A292 text W
+1A2AA sprites W
+1A2DE back W
+1A2F2 front W
+1A310 - looks like it
+1A312 - looks like it
+1A320 text W
+1A32A - looks like it
+1A332 text W ?
+1A6AA - looks like it
+1A6B0 - looks like it
+1A6BA - looks like it
+1A6C2 - looks like it
+1A6C6 - looks like it
+1A6D4 - looks like it
+1A6E8 - looks like it
+1A6EC text W
+1A6F0 - looks like it
+1A700 - looks like it
+1A704 text W
+1A70E - looks like it
+1A718 - looks like it
+1A71C text W
+1A722 text W
+1A728 text W
+1A732 - looks like it
+1A74E - looks like it
+1A766 - looks like it
+1A76A text W
+1A770 - looks like it
+1A774 text W
+1A77A - looks like it
+1A77E text W
+1A786 - looks like it
+1A78A text W ?
+1A790 - looks like it
+1A794 text W ?
+1A796 text W ?
+1A798 - looks like it
+1A79A - looks like it
+1A7D2 - looks like it
+1A7D6 text W
+1A7E8 - looks like it
+1A7EC text W
+1A904 back W ?
+1A906 back W ?
+1A908 back W ?
+1A90A back W ?
+1A928 back W ?
+1ABB6 text R ?
+1ABBC text W ?
+1ABBE text R ?
+1ABC6 text W ?
+1ABCA text R ?
+1ABD2 text W ?
+1ABD6 text R ?
+1ABDE text W ?
+1ACBA text R ?
+1ADEA colours W ?
+1AE08 sprites W ?
+1AE0C sprites W ?
+1AE10 sprites W ?
+1AE12 sprites W ?
+1AE5A sprites W ?
+1AF48 text W ?
+1AF64 text W ?
+1AF74 text W ?
+1AFBC back W ?
+1AFD2 colours W ?
+1AFD6 colours W ?
+1AFDA colours W ?
+1AFDE colours W ?
+1B0BC text W ?
+1B0BE text W ?
+1B0C2 text W ?
+1B0C6 text W ?
+1B0F2 text W ?
+1B120 text W ?
+1B13C text W ?
+1B172 colours W ?
+1B174 colours W ?
+1B182 colours W ?
+1B184 colours W ?
+1B192 colours W ?
+1B194 colours W ?
+1B1A2 colours W ?
+1B1A4 colours W ?
+1B1B2 colours W ?
+1B1B4 colours W ?
+1B1C2 colours W ?
+1B1C4 colours W ?
+1B1D2 colours W ?
+1B1D4 colours W ?
+1B3F0 sprites W
+1B3F4 sprites W
+1B3FC sprites W
+1B3FE sprites W
+1B40E sprites W
+1B422 sprites W
+1B42C sprites W
+1B436 sprites W
+1B4C2 sprites W
+1B4C6 sprites R
+1B4CE sprites W
+1B4D8 sprites R
+1B4E6 sprites W
+1B59C colours W
+1B5A6 colours W
+1B5AE colours W
+1B5B2 colours W
+1B5C2 colours R
+1B5C4 colours RW
+1B5C6 colours RW
+1B5C8 colours RW
+1B5CA colours W
+1B5E6 colours R
+1B5E8 colours RW
+1B5EA colours RW
+1B5EC colours W
+1B5FA colours R
+1B5FC colours RW
+1B5FE colours RW
+1B600 colours RW
+1B602 colours W
+1B61E colours R
+1B620 colours RW
+1B622 colours RW
+1B624 colours RW
+1B626 colours W
+1B640 colours W
+1B644 colours W
+1B648 colours W
+1B64C colours W
+1B690 colours W
+1B694 colours W
+1B698 colours W
+1B69C colours W
+1B6A0 colours W
+1B6F6 colours W
+1B6FA colours W
+1B6FE colours W
+1B702 colours W
+1B706 colours W
+1B70A colours W
+1B73A colours R
+1B73C colours RW
+1B73E colours RW
+1B740 colours RW
+1B742 colours RW
+1B744 colours RW
+1B746 colours W
+1B762 colours R
+1B764 colours RW
+1B766 colours RW
+1B768 colours RW
+1B76A colours W
+1B7DA text W
+1CAAC text W
+1CBEA text W
+1CBF8 text W
+1CC9E text W ?
+1CCD0 text W ?
+1CCF6 text W ?
+1CD38 front W
+1CD8E text W
+1CD96 text W
+1CDB0 text W
+1CDC2 text W
+1CEC0 text W
+1CEC8 text W
+1CED0 text W
+1CED8 text W
+1CF18 text W
+1CF66 sprites W
+1CF6A sprites W
+1CF6C sprites W
+1CF6E sprites W
+1CFA6 sprites W
+1CFAA sprites W
+1CFAC sprites W
+1CFAE sprites W
+1D03E text W ?
+1D6BC text W ?
+1D6C2 text W ?
+1D6C8 text W ?
+1D6CE text W ?
+1D72A text W
+1D734 text W
+1D73A text W
+1D74E text W ?
+1D762 text W
+1D7F8 colours W
+1DED0 colours R
+1DF1C colours W
+1E00C back W
+1E00E back W
+1E010 back W
+1E012 back W
+1E014 back W
+1E036 front W
+1E038 front W
+1E03A front W
+1E03C front W
+1E03E front W
+1E040 front W
+1E042 front W
+1E044 front W
+1E05C text W
+1E06E text W
+1E070 text W
+1E072 text W
+1E074 text W
+1E076 text W
+1E078 text W
+1E07A text W
+1E07C text W
+1E07E text W
+1E080 text W
+1E082 text W
+1E084 text W
+1E3F6 text W
+1E4B8 text W
+1E4C0 text W
+1E4F4 text W
+1E596 back W
+1E8CE sprites W
+1E8D0 sprites W
+1E8D2 sprites W
+1E8D4 sprites W
+1F184 text W
+1F188 text W
+1F18E text W
+1F194 text W
+1F230 text W
+1F27A text W
+1F282 text W
+1FC70 back W
+1FC78 back W
+1FC7A back W
+1FC8A back W
+1FC8E back W
+1FC98 back W
+1FC9C back W
+1FCA6 back W
+1FCAA back W
+1FCB4 back W
+1FCB8 back W
+1FCD6 text W
+1FCF4 text W
+1FD24 text W
+1FD2A text W
+1FD30 text W
+1FD3C text W
+1FD42 text W
+1FD48 text W
+1FD66 text W
+1FD8C text W
+1FDB0 text W
+1FDC8 text W
+1FDCA text W
+1FDF8 text W ?
+1FE4E text W ?
+1FE50 text W ?
+1FE52 text W ?
+1FE54 text W ?
+1FE96 text W ?
+1FE98 text W ?
+1FEA6 text W ?
+1FEA8 text W ?
+1FEC4 text W ?
+1FED6 text W ?
+1FF02 text W
+1FF30 text W
+1FF5E text W
+1FF90 text W
+1FFA6 text W ?
+1FFDE text W ?
+1FFF4 text W ?
+20028 text W
+20066 text W
+20094 text W
+200C0 text W
+200CE colours W
+200D2 colours W
+200D6 colours W
+200DA colours W
+200E4 colours W
+200E8 colours W
+200EC colours W
+200F0 colours W
+200FA colours W
+200FE colours W
+20102 colours W
+20106 colours W
+20114 colours W
+20116 colours W
+20118 colours W
+2011A colours W
+2012E colours W
+20130 colours W
+20132 colours W
+20134 colours W
+20136 colours W
+20138 colours W
+2013A colours W
+2013C colours W
+2013E colours W
+20140 colours W
+20142 colours W
+20144 colours W
+20146 colours W
+20148 colours W
+2014A colours W
+2014C colours W
+2037A colours W
+207A2 colours W
+207C0 colours W
+207D2 colours W
+2084A colours W
+2084C colours W
+2084E colours W
+20850 colours W
+20852 colours W
+20854 colours W
+208A0 colours W
+208A2 colours W
+208A4 colours W
+208A6 colours W
+208A8 colours W
+208AA colours W
+208AC colours W
+208AE colours W
+208B0 colours W
+208B2 colours W
+208B4 colours W
+208B6 colours W
+20B84 colours W
+20B86 colours W
+20B88 colours W
+20B8A colours W
+20B8C colours W
+20B8E colours W
+20D10 colours W
+20D12 colours W
+20D14 colours W
+20D16 colours W
+20D18 colours W
+20D60 colours W
+20D62 colours W
+20D64 colours W
+20D66 colours W
+20D68 colours W
+20DDE colours W
+20DE0 colours W
+20DE2 colours W
+20DE4 colours W
+20DE6 colours W
+20DE8 colours W
+20DEA colours W
+20DEC colours W
+20DEE colours W
+20DF0 colours W
+20F1C colours W
+20F1E colours W
+20F20 colours W
+20F22 colours W
+20F24 colours W
+20F26 colours W
+20F2C colours W
+20F2E colours W
+20F30 colours W
+20F32 colours W
+20F34 colours W
+20F36 colours W
+20F74 colours W
+20F76 colours W
+20F78 colours W
+20F7A colours W
+20F7C colours W
+20F7E colours W
+211DA colours W
+211DC colours W
+211DE colours W
+211E0 colours W
+211E2 colours W
+211E4 colours W
+211E6 colours W
+211E8 colours W
+211EA colours W
+211EC colours W
+211EE colours W
+211F0 colours W
+211F2 colours W
+211F4 colours W
+211F6 colours W
+211F8 colours W
+211FA colours W
+211FC colours W
+21228 colours W
+2122A colours W
+2122C colours W
+2122E colours W
+21230 colours W
+21232 colours W
+2125C colours W
+2125E colours W
+21260 colours W
+21262 colours W
+21264 colours W
+21266 colours W
+215B8 - fills the copy of the colours in memory
+225CE colours R
+22610 colours W
+226F4 colours R
+22728 colours W
+2273C colours W
+2273E colours W
+22740 colours W
+22742 colours W
+22744 colours W
+22746 colours W
+22748 colours W
+2274A colours W
+2543E back W
+25476 front W
+254CE text W
+254D2 text W
+254D8 text W
+254DE text W
+25516 text W
+2552E text W
+25668 nowhere W
+2566E nowhere W
+25AB0 sprites W
+25AB2 sprites W
+25AB4 sprites W
+25AB6 sprites W
+25AC8 sprites W
+25ACA sprites W
+25ACC sprites W
+25ACE sprites W
+25AD0 sprites W
+25AD2 sprites W
+25AD4 sprites W
+25AD6 sprites W
+25AD8 sprites W
+25ADA sprites W

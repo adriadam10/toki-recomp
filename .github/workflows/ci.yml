@@ -1,0 +1,92 @@
+name: CI
+
+# The whole package is built on every change, as a release builds it (arcade/setup/build.sh), and then tried on Linux and Windows as a
+# player gets it, as far as that goes without the game.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uvx ruff check --select E9,F,B --ignore B905,B019 tools tests arcade
+      - run: uvx check-jsonschema --schemafile https://recomplauncher.com/schema/recomplauncher.json packaging/recomplauncher.json
+      - run: python3 arcade/setup/test_prepare.py -v
+      - run: sudo apt-get install -qq -y ninja-build > /dev/null && cmake -S . -B build -G Ninja -DARCADE_APP=OFF && ninja -C build make-sounds bcd player && ctest --test-dir build --output-on-failure
+      - run: shellcheck arcade/*/*.sh arcade/*/*/*.sh arcade/*/*/*/*.sh tests/*/*.sh tools/git/pre-commit
+
+  package:
+    name: ${{ matrix.system }}
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [linux, windows]
+    steps:
+      - run: apt-get update -qq && apt-get install -qq -y --no-install-recommends ca-certificates git > /dev/null  # for the submodule
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: ./.github/actions/package
+        with:
+          system: ${{ matrix.system }}
+          version: 0.0.1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.system }}
+          path: |
+            build-release/dist/*.AppImage
+            build-release/dist/*.tar.xz
+            build-release/dist/*.zip
+          compression-level: 0
+          retention-days: 7
+
+  try:
+    name: try-${{ matrix.system }}
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux, os: ubuntu-latest, end: tar.xz, program: toki-recomp }
+          - { system: windows, os: windows-latest, end: zip, program: toki-recomp.exe }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      FOLDER: toki-recomp-0.0.1-${{ matrix.system }}-x86_64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.system }}
+      - run: python -c "import shutil; shutil.unpack_archive('$FOLDER.${{ matrix.end }}', '.')"
+      - name: It refuses a file that is not the game
+        run: |
+          echo hello > copy.zip
+          "$FOLDER/${{ matrix.program }}" --prepare --game=copy.zip --data other | tee out.txt || true
+          grep '^wrong-input game ' out.txt
+      # (there is no game here: the set-up, the pictures, the sound and the update with it are tried before a release, on a developer's PC)
+      - name: The converter for the sounds runs on a machine with nothing installed
+        run: |
+          mkdir -p nothing && ("$FOLDER/setup/make-sounds" nothing out 2>&1 || true) | tee out.txt
+          grep 'is not the size it should be' out.txt

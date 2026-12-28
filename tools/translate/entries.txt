@@ -1,0 +1,4 @@
+# Where code starts that nothing in the program calls
+53E  # the refresh interrupt (vector 25)
+632  # the test mode: 2542C jumps to the address in 60A04, which is this or the next
+68E

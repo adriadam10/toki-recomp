@@ -1,0 +1,68 @@
+name: Release
+
+# A tag vX.Y.Z builds the packages for Linux and Windows and publishes them with its section of CHANGELOG.md as notes. Nothing of the game
+# is in them: arcade/setup/package.py stops if something is. Both are tried before the tag, with the player's whole setup:
+# arcade/setup/update_try.py.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  package:
+    name: ${{ matrix.system }}
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    strategy:
+      matrix:
+        system: [linux, windows]
+    steps:
+      - run: apt-get update -qq && apt-get install -qq -y --no-install-recommends ca-certificates git > /dev/null  # for the submodule
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: ./.github/actions/package
+        with:
+          system: ${{ matrix.system }}
+          version: ${{ github.ref_name }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.system }}
+          path: |
+            build-release/dist/*.tar.xz
+            build-release/dist/*.AppImage
+            build-release/dist/*.zip
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Notes from the changelog
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#v}" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no section for $GITHUB_REF_NAME"; exit 1; }
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - run: ls -l dist && [ "$(ls dist | wc -l)" = 3 ]
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
+      - uses: softprops/action-gh-release@v3
+        with:
+          body_path: notes.md
+          fail_on_unmatched_files: true
+          files: dist/*

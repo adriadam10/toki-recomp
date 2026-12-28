@@ -1,0 +1,17 @@
+The licence of toki-recomp is in LICENSE. Its package also carries, each under its own licence:
+
+  recomp-menu            MIT          in the program: licences/recomp-menu.txt. Its look and widgets come from MKWMP, by anarqz (MIT)
+  recomp-update          MIT          setup/recomp-update; it and the Rust libraries inside: licences/recomp-update.txt
+  cps2recomp             GPL-3.0      the translator in setup/src, and the sound processor and voice chip in setup/make-sounds
+  ymfm                   BSD-3-Clause in setup/make-sounds: licences/ymfm.txt
+  Dear ImGui             MIT          in the program: licences/imgui.txt
+  Nunito                 SIL Open Font License 1.1   in the program: licences/Nunito.txt
+  SDL 3                  zlib         in the program
+  GCC's libstdc++ and libgcc   GPL-3.0 with the GCC Runtime Library Exception   in the Linux program
+  LLVM's libc++ and compiler-rt   Apache-2.0 with exceptions   in the Windows program
+  mingw-w64's runtime    ZPL-2.1 and public domain   in the Windows program, and in the code built from the game
+  CPython (python-build-standalone)   PSF-2.0; the licences of its parts in setup/python
+  zig                    MIT          setup/zig/LICENSE; LLVM (Apache-2.0 with exceptions), glibc's stubs and mingw-w64 in it
+  AppImage's runtime     MIT          in the AppImage
+
+Nothing of the game is here: every player builds it from their own copy.

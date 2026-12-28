@@ -1,0 +1,59 @@
+name: Bug report
+description: The game stops, does not start, or looks or sounds different from the arcade's.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only *Toki (World, set 1)*, as MAME names it (`toki.zip`), is supported. Issues about getting the game are closed.
+  - type: input
+    id: summary
+    attributes:
+      label: What happens
+      description: One sentence, with the exact error text if there is one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release you downloaded, or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Windows 11 24H2, or your Linux distribution
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Start screen or set-up
+        - In the game
+        - Pause menu or settings
+        - Building from source
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, the stage, the settings you changed, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: arcade
+    attributes:
+      label: How the arcade does it
+      description: If something looks or sounds wrong, how it is on the board or in MAME.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "`logs/toki-recomp.log` from the data folder, or `logs/setup.log` if the set-up failed. Do not attach anything of the game."
+    validations:
+      required: true

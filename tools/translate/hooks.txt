@@ -1,0 +1,6 @@
+# Where the native picture learns what it is seen from (runtime/picture/orders.cpp, RunHook)
+64C0  # once a picture, in the refresh interrupt
+6456  # when the program starts
+18466 # a figure is placed: whose the pieces that follow are
+190D0 # the same, for one that moves on its own
+2565C # the title's letters coming in: a slide for each stretch of lines

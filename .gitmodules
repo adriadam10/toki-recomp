@@ -1,0 +1,6 @@
+[submodule "third_party/recomp-menu"]
+	path = third_party/recomp-menu
+	url = https://github.com/adriadam10/recomp-menu
+[submodule "arcade"]
+	path = arcade
+	url = https://github.com/adriadam10/recomp-arcade

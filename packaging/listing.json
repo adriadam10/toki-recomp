@@ -1,0 +1,23 @@
+{
+  "name": "Toki Recompiled",
+  "author": "adriadam10",
+  "repo": "https://github.com/adriadam10/toki-recomp",
+  "origin": "arcade",
+  "game": "Toki",
+  "igdb_id": "12228",
+  "game_year": "1989",
+  "version": "0.1.0",
+  "assets": { "linux": "toki-recomp-*-linux-x86_64.AppImage", "win": "toki-recomp-*-windows-x86_64.zip" },
+  "blurb": "The arcade game, native on Windows and Linux: its own drawing and sound, and no emulated chips.",
+  "description": "Toki (arcade, World, set 1) as a native program for Windows and Linux. The game's 68000 code is translated to C++ ahead of time and compiled for your CPU. Its drawing is done natively, and its music, effects and voices are made into audio files when it is set up: no interpreter, no JIT and no emulated chips while you play.\n\nThe set-up builds the game on your PC from your own copy. Nothing of the game is in the download, and it connects to nothing on the internet but its own updates.",
+  "needs": "Windows 10 (1809) or 11, or Linux from 2022 or newer; your own toki.zip (World, set 1)",
+  "credits": "The translator comes from tmcleroy/cps2recomp (GPL-3.0). The sounds are made with ymfm by Aaron Giles (BSD-3-Clause).",
+  "features": ["Controller", "Keyboard"],
+  "rl_ach": "no",
+  "ai": "yes",
+  "ai_uses": ["code", "text"],
+  "ai_note": "Claude helped write the program, the tools and the docs",
+  "links": [],
+  "icon": "icon.png",
+  "pictures": { "shots": [] }
+}

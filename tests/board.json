@@ -1,0 +1,25 @@
+{
+  "about": "What the tests in arcade/ have to know of this game's board",
+  "rom": "0x60000",
+  "ram": ["0x60000", "0x70000"],
+  "program": "extracted/program.bin",
+  "listing": "extracted/list.txt",
+  "unicorn_is_wrong": {
+    "0x00053E": "movem of a7 with -(a7): a 68000 stores the first value, later models (and Unicorn) the one going down"
+  },
+  "live": ["build/live", "extracted"],
+  "live_times": ["build/live-times", "extracted"],
+  "look": {"stage and area": "0x060A60", "boss's energy, in tens": "0x0627DC"},
+  "mame": {
+    "set": "toki",
+    "width": 256,
+    "height": 224,
+    "clock": 10000000,
+    "cycles_a_picture": 167700,
+    "coin_late": 6,
+    "buttons": {
+      "up": "P1 Up", "down": "P1 Down", "left": "P1 Left", "right": "P1 Right", "shoot": "P1 Button 1", "jump": "P1 Button 2",
+      "start": "1 Player Start", "start2": "2 Players Start", "coin": "Coin 1"
+    }
+  }
+}
