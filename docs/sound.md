@@ -32,7 +32,7 @@ priority and channels. A song's loop is exact: the converter stops when the memo
 
 A mod is a folder in `mods/`. A WAV in its `sounds/`, of any rate and with the name of the game's (`sounds/10.wav`,
 say), is heard in its place; a song that starts again does it whole. Its `drawings.bin` is used for the game's: a byte a dot, as
-[tools/rom/own.py](../tools/rom/own.py) leaves it. Code is not: the game's was translated when it was set up.
+[arcade/setup/rom.py](../arcade/setup/rom.py) leaves it. Code is not: the game's was translated when it was set up.
 
 ## How close it is
 

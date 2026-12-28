@@ -45,7 +45,7 @@ struct View {
     bool backBehind = false, upsideDown = false;
 };
 
-// The game's drawings, a byte a dot, as tools/rom/drawings.py leaves them
+// The game's drawings, a byte a dot, as arcade/setup/rom.py leaves them
 struct Drawings {
     explicit Drawings(std::vector<uint8_t> file);
     const uint8_t *Letter(unsigned n) const { return &m_file[(n % 4096) * 64]; }
