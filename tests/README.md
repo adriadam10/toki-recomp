@@ -1,6 +1,6 @@
 # tests
 
-Most of them are in [arcade/](../arcade/README.md), and run from this repository. Here, what they have to know of this game, and what only
+Most of them are in [arcade/](../arcade/tests/README.md), and run from this repository. Here, what they have to know of this game, and what only
 this one has. The game's code goes inside them: `arcade/setup/translate.sh --chips game/toki.zip`, and then the target.
 
 | Test | Needs the game | What it checks |
