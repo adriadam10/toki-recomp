@@ -19,5 +19,5 @@
   "ai_note": "Claude helped write the program, the tools and the docs",
   "links": [],
   "icon": "icon.png",
-  "pictures": { "shots": [] }
+  "pictures": { "shots": ["game1.png", "game2.png", "game3.png"] }
 }
