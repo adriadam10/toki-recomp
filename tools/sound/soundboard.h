@@ -6,6 +6,7 @@
 #include "board.h"
 #include "make.h"
 #include "okim6295.h"
+#include "ym3812.h"
 
 #include <array>
 #include <vector>
@@ -24,7 +25,7 @@ struct Roms {
 };
 Roms ReadRoms(const std::filesystem::path &folder); // throws std::runtime_error
 
-class Soundboard : public arcade::sound::Board {
+class Soundboard : public arcade::sound::Board<arcade::sound::Ym3812> {
 public:
     explicit Soundboard(const Roms &roms);
 

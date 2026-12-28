@@ -26,7 +26,7 @@ jobs:
       - run: uvx ruff check --select E9,F,B --ignore B905,B019 tools tests arcade
       - run: uvx check-jsonschema --schemafile https://recomplauncher.com/schema/recomplauncher.json packaging/recomplauncher.json
       - run: python3 arcade/setup/test_prepare.py -v
-      - run: sudo apt-get install -qq -y ninja-build > /dev/null && cmake -S . -B build -G Ninja -DARCADE_APP=OFF && ninja -C build make-sounds bcd player && ctest --test-dir build --output-on-failure
+      - run: sudo apt-get install -qq -y ninja-build > /dev/null && cmake -S . -B build -G Ninja -DARCADE_APP=OFF && ninja -C build make-sounds bcd chips player && ctest --test-dir build --output-on-failure
       - run: shellcheck arcade/*/*.sh arcade/*/*/*.sh arcade/*/*/*/*.sh tests/*/*.sh tools/git/pre-commit
 
   package:
