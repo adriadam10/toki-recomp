@@ -22,6 +22,10 @@ picture. Two whole games sound as the board does: [docs/sound.md](docs/sound.md)
 
 ## Installing
 
+**Easy Setup**: install it from [RecompLauncher](https://recomplauncher.com/game/toki-recomp), pick your copy and press Play.
+
+**On its own**:
+
 1. Have your copy ready: `toki.zip`, the set MAME calls *Toki (World, set 1)*. Another version is refused, and it says why.
 2. Download the file for your system from the [releases](https://github.com/adriadam10/toki-recomp/releases). Leave a gigabyte free.
    - **Windows** 10 (version 1809) or newer: unpack the `.zip` and open `toki-recomp.exe`.
