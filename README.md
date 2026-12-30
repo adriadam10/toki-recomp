@@ -5,6 +5,10 @@
 <p align="center"><b><i>Toki</i> (Arcade) recompiled to run natively.</b></p>
 
 <p align="center">
+  <a href="https://recomplauncher.com/game/toki-recomp"><img src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" alt="Get it on RecompLauncher" height="56"></a>
+</p>
+
+<p align="center">
   <b><a href="https://github.com/adriadam10/toki-recomp/releases">Releases</a></b> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/adriadam10/toki-recomp/issues">Issues</a> ·
@@ -22,7 +26,8 @@ picture. Two whole games sound as the board does: [docs/sound.md](docs/sound.md)
 
 ## Installing
 
-**Easy Setup**: install it from [RecompLauncher](https://recomplauncher.com/game/toki-recomp), pick your copy and press Play.
+**Easy Setup**: install it from [RecompLauncher](https://recomplauncher.com/game/toki-recomp), pick your copy and press
+Play. The launcher brings the updates and keeps your saves.
 
 **On its own**:
 
